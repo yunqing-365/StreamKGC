@@ -1,0 +1,2 @@
+{"id": "fact_0", "subject": "Apple", "relation": "Acquire", "object": "Beats", "timestamp": "2014-08-01", "ground_truth": true}
+{"id": "fact_1", "subject": "Microsoft", "relation": "Acquire", "object": "Mojang", "timestamp": "2014-09-15", "ground_truth": true}

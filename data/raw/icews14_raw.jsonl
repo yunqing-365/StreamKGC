@@ -1,0 +1,5 @@
+﻿{"subject": "Barack Obama", "relation": "Visit", "object": "France", "timestamp": "2014-05-12"}
+{"subject": "Apple", "relation": "Acquire", "object": "Beats", "timestamp": "2014-08-01"}
+{"subject": "Microsoft", "relation": "Acquire", "object": "Mojang", "timestamp": "2014-09-15"}
+{"subject": "Elon Musk", "relation": "Announce", "object": "Model X", "timestamp": "2014-10-05"}
+{"subject": "WHO", "relation": "Declare", "object": "Ebola Emergency", "timestamp": "2014-11-20"}

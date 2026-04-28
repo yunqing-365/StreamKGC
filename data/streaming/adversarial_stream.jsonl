@@ -1,0 +1,3 @@
+{"id": "fact_2", "subject": "Elon Musk", "relation": "Announce", "object": "Model X", "timestamp": "2014-10-05", "ground_truth": true}
+{"id": "fact_3", "subject": "WHO", "relation": "Declare", "object": "Amazon", "timestamp": "2014-11-20", "ground_truth": false, "noise_type": "Semantic_Confusion"}
+{"id": "fact_3", "subject": "WHO", "relation": "Declare", "object": "Ebola Emergency", "timestamp": "2014-11-20", "ground_truth": true}
