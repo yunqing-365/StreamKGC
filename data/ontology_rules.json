@@ -1,0 +1,9 @@
+{
+    "functional_relations": [
+        "CEO_of", 
+        "born_in", 
+        "capital_of",
+        "Make statement",
+        "Consult"
+    ]
+}
