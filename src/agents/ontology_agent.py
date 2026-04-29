@@ -19,7 +19,7 @@ class OntologyAgent(BaseAgent):
     logical consistency of the Knowledge Graph.
     """
 
-    def __init__(self, agent_name: str = "Ontology_Guardian", model_name: str = "gpt-4-turbo"):
+    def __init__(self, agent_name: str = "Ontology_Guardian", model_name: str = "deepseek-chat"):
         super().__init__(agent_name, model_name)
         
         # Define functional constraints: relations that typically have 1-to-1 or 1-to-N mapping
