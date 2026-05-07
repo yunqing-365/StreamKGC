@@ -1,9 +1,11 @@
 {
     "functional_relations": [
-        "CEO_of", 
-        "born_in", 
+        "CEO_of",
+        "Born_in",
+        "born_in",
+        "Capital_of",
         "capital_of",
-        "Make statement",
-        "Consult"
-    ]
+        "Founder_of"
+    ],
+    "_comment": "Functional (single-valued) relations: a subject can only have ONE object per relation at any given time. Make_statement and Consult are NOT functional — one entity can consult/address many others."
 }
