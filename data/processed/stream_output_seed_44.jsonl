@@ -1,0 +1,39 @@
+{"id": "fact_2210", "subject": "123", "relation": "8", "object": "0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2211", "subject": "0", "relation": "15", "object": "31", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2212", "subject": "1573", "relation": "65", "object": "1", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2213", "subject": "53", "relation": "38", "object": "8", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2214", "subject": "53", "relation": "38", "object": "0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2215", "subject": "7", "relation": "4", "object": "USA", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Semantic_Confusion"}
+{"id": "fact_2216", "subject": "0", "relation": "31", "object": "China", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Semantic_Confusion"}
+{"id": "fact_2217", "subject": "334", "relation": "2", "object": "386", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2218", "subject": "0", "relation": "18", "object": "35", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2219", "subject": "24", "relation": "18", "object": "35", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2221", "subject": "71", "relation": "6", "object": "43", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2222", "subject": "43", "relation": "5", "object": "71", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2223", "subject": "7", "relation": "6", "object": "43", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2224", "subject": "43", "relation": "Born_in", "object": "7", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2224", "subject": "43", "relation": "5", "object": "7", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2225", "subject": "71", "relation": "1", "object": "Elon Musk", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Semantic_Confusion"}
+{"id": "fact_2226", "subject": "210", "relation": "1", "object": "71", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2227", "subject": "55", "relation": "4", "object": "38", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2228", "subject": "1", "relation": "21", "object": "26", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2229", "subject": "48", "relation": "0", "object": "2", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2230", "subject": "48", "relation": "0", "object": "101", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2231", "subject": "16", "relation": "20", "object": "0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2232", "subject": "443", "relation": "0", "object": "1", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2233", "subject": "3908", "relation": "0", "object": "180", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2234", "subject": "2120", "relation": "0", "object": "1", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2235", "subject": "2120", "relation": "66", "object": "0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2236", "subject": "278", "relation": "2", "object": "7", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2237", "subject": "61", "relation": "4", "object": "0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2238", "subject": "61", "relation": "25", "object": "0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2239", "subject": "2910", "relation": "0", "object": "Meta", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Semantic_Confusion"}
+{"id": "fact_2240", "subject": "8", "relation": "4", "object": "1", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2241", "subject": "233", "relation": "0", "object": "1", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2242", "subject": "2", "relation": "10", "object": "6", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2243", "subject": "19", "relation": "0", "object": "2", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2244", "subject": "0", "relation": "73", "object": "2", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2245", "subject": "18", "relation": "28", "object": "0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2246", "subject": "25", "relation": "50", "object": "China", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Semantic_Confusion"}
+{"id": "fact_2247", "subject": "3", "relation": "0", "object": "18", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2249", "subject": "256", "relation": "1", "object": "294", "timestamp": "2014-02-18", "ground_truth": true}

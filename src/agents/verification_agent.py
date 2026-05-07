@@ -4,8 +4,8 @@ Verification Agent Module for StreamKGC.
 
 import json
 import logging
-import requests  # 使用最稳健的 requests 库
-from typing import Dict, Any, List
+import requests 
+from typing import Dict, Any
 from .base_agent import BaseAgent
 
 logger = logging.getLogger(__name__)
@@ -19,10 +19,9 @@ class VerificationAgent(BaseAgent):
     def __init__(self, agent_name: str = "Verification_Investigator", model_name: str = "deepseek-chat"):
         super().__init__(agent_name, model_name)
 
-    def _retrieve_external_evidence(self, fact: Dict[str, Any], context: Dict[str, Any]) -> str:
+    def _retrieve_external_evidence(self, fact: Dict[str, Any], context: Dict[str, Any], timeout: int = 5) -> str:
         """
-        Executes a REAL Wikipedia search using the official MediaWiki API to bypass 
-        third-party wrapper bugs.
+        带有柔性降级机制的维基百科检索。
         """
         subject = fact.get("subject", "")
         obj = fact.get("object", "")
@@ -35,24 +34,24 @@ class VerificationAgent(BaseAgent):
             headers = {"User-Agent": "StreamKGC_Academic_Research/1.0 (contact@research.edu)"}
             search_url = "https://en.wikipedia.org/w/api.php"
             
-            # 步骤 1：检索相关的词条标题
+            # 步骤 1：检索相关的词条标题 (强制增加 timeout)
             search_params = {
                 "action": "query", "list": "search", "srsearch": query, "format": "json"
             }
-            search_res = requests.get(search_url, params=search_params, headers=headers).json()
+            search_res = requests.get(search_url, params=search_params, headers=headers, timeout=timeout).json()
             search_results = [item['title'] for item in search_res.get('query', {}).get('search', [])[:2]]
             
             if not search_results:
                 return "[SEARCH RESULT]: No credible evidence found on Wikipedia."
             
-            # 步骤 2：抓取词条的具体摘要文本
+            # 步骤 2：抓取词条的具体摘要文本 (强制增加 timeout)
             evidence_blocks = []
             for title in search_results:
                 page_params = {
                     "action": "query", "prop": "extracts", "exsentences": 4, 
                     "titles": title, "explaintext": 1, "format": "json"
                 }
-                page_res = requests.get(search_url, params=page_params, headers=headers).json()
+                page_res = requests.get(search_url, params=page_params, headers=headers, timeout=timeout).json()
                 pages = page_res.get('query', {}).get('pages', {})
                 
                 for page_id, page_data in pages.items():
@@ -66,9 +65,18 @@ class VerificationAgent(BaseAgent):
             logger.debug(f"[{self.agent_name}] Retrieved Wikipedia snippets successfully.")
             return f"[VERIFIED WIKIPEDIA FRAGMENTS]:\n{combined_evidence}"
             
+        # 【防御性编程】捕获超时与网络错误，返回伪证据降级
+        except requests.exceptions.Timeout:
+            logger.warning(f"⚠️ [{self.agent_name}] Wikipedia API search timed out for '{query}'. Graceful degradation activated.")
+            return "External knowledge retrieval timed out. Assume no explicit evidence found."
+            
+        except requests.exceptions.RequestException as e:
+            logger.error(f"⚠️ [{self.agent_name}] Wikipedia API network error: {e}")
+            return "External knowledge retrieval failed due to network constraints."
+            
         except Exception as e:
-            logger.warning(f"[{self.agent_name}] Wikipedia API search failed: {e}.")
-            return "[SEARCH ERROR]: Unable to retrieve external evidence due to network constraints."
+            logger.warning(f"[{self.agent_name}] Unexpected error during Wikipedia search: {e}.")
+            return "[SEARCH ERROR]: Unable to retrieve external evidence."
 
     def analyze_fact(self, fact: Dict[str, Any], context: Dict[str, Any]) -> Dict[str, Any]:
         evidence_text = self._retrieve_external_evidence(fact, context)
@@ -101,16 +109,3 @@ class VerificationAgent(BaseAgent):
         
         Focus strictly on external empirical evidence. If the search results show no relation or contradict the fact, you MUST reject or quarantine it.
         """
-
-if __name__ == "__main__":
-    agent = VerificationAgent()
-    
-    print("\n--- Test 1: Real True Fact ---")
-    true_fact = {"subject": "Microsoft", "relation": "Acquire", "object": "Mojang", "timestamp": "2014-09"}
-    res1 = agent.analyze_fact(true_fact, {})
-    print(json.dumps(res1, indent=2))
-    
-    print("\n--- Test 2: Real Fake Rumor ---")
-    fake_fact = {"subject": "Apple", "relation": "Acquire", "object": "Nintendo", "timestamp": "2014"}
-    res2 = agent.analyze_fact(fake_fact, {})
-    print(json.dumps(res2, indent=2))

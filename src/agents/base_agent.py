@@ -3,12 +3,12 @@ Base Agent Module for StreamKGC.
 """
 
 import logging
-import time
 import os
 from abc import ABC, abstractmethod
-from typing import Dict, Any, List, Optional
+from typing import Dict, Any
 from openai import OpenAI
 from dotenv import load_dotenv
+from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
 
 # 加载 .env 环境变量
 load_dotenv()
@@ -28,48 +28,52 @@ class BaseAgent(ABC):
         self.total_tokens_used = 0
         self.total_api_calls = 0
         
-        # 100% 兼容 OpenAI SDK，只需替换 API Key 和 Base URL
+        # 100% 兼容 OpenAI SDK
         self.client = OpenAI(
             api_key=os.getenv("DEEPSEEK_API_KEY"), 
             base_url="https://api.deepseek.com"
         )
 
-    def _call_llm(self, prompt: str, max_retries: int = 3) -> str:
-        attempt = 0
-        while attempt < max_retries:
-            try:
-                logger.debug(f"[{self.agent_name}] Sending prompt to {self.model_name}...")
-                
-                response = self.client.chat.completions.create(
-                    model=self.model_name,
-                    messages=[
-                        {
-                            "role": "system", 
-                            "content": "You are a critical thinker in a Knowledge Graph debate. You MUST output your argument in valid JSON format."
-                        },
-                        {
-                            "role": "user", 
-                            "content": prompt
-                        }
-                    ],
-                    temperature=self.temperature,
-                    response_format={"type": "json_object"}  # DeepSeek 同样完美支持此强制 JSON 模式
-                )
-                
-                usage = response.usage
-                if usage:
-                    self.total_tokens_used += usage.total_tokens
-                self.total_api_calls += 1
-                
-                return response.choices[0].message.content
+    # 工业级重试装饰器：指数退避，最多重试6次，单次等待上限60秒
+    @retry(
+        wait=wait_exponential(multiplier=1, min=2, max=60), 
+        stop=stop_after_attempt(6),
+        retry=retry_if_exception_type(Exception),
+        reraise=True
+    )
+    def _robust_llm_call(self, prompt: str):
+        logger.debug(f"[{self.agent_name}] Sending prompt to {self.model_name}...")
+        response = self.client.chat.completions.create(
+            model=self.model_name,
+            messages=[
+                {
+                    "role": "system", 
+                    "content": "You are a critical thinker in a Knowledge Graph debate. You MUST output your argument in valid JSON format."
+                },
+                {
+                    "role": "user", 
+                    "content": prompt
+                }
+            ],
+            temperature=self.temperature,
+            response_format={"type": "json_object"}
+        )
+        return response
 
-            except Exception as e:
-                attempt += 1
-                logger.warning(f"[{self.agent_name}] API call failed (Attempt {attempt}/{max_retries}): {e}")
-                time.sleep(2 ** attempt)
-                
-        logger.error(f"[{self.agent_name}] Fatal: LLM call failed after {max_retries} retries.")
-        return '{"Claim": "Uncertain", "Rebuttal": "API Error", "Confidence": 0.0}'
+    def _call_llm(self, prompt: str) -> str:
+        try:
+            response = self._robust_llm_call(prompt)
+            usage = response.usage
+            if usage:
+                self.total_tokens_used += usage.total_tokens
+            self.total_api_calls += 1
+            
+            return response.choices[0].message.content
+
+        except Exception as e:
+            logger.error(f"[{self.agent_name}] Fatal: LLM call failed after max retries. Error: {e}")
+            # 优雅降级，防止主程序崩溃
+            return '{"Claim": "Uncertain", "Rebuttal": "API Error", "Confidence": 0.0}'
 
     @abstractmethod
     def analyze_fact(self, fact: Dict[str, Any], context: Dict[str, Any]) -> Dict[str, Any]:

@@ -11,8 +11,12 @@ import random
 import numpy as np
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Optional, Tuple
+
 from sentence_transformers import SentenceTransformer
+
+# Phase 2: 引入 QuarantineManager 替换原始 list
+from src.env.quarantine_manager import QuarantineManager
 
 # 假设你的 Agent 模块存放在 src.agents 目录下
 try:
@@ -48,11 +52,19 @@ class StreamingEnvironment:
             "quarantine_expired": 0
         }
         
-        # 3. 初始化图谱存储区与隔离区生存期
+        # 3. 初始化图谱存储区与 Phase 2 QuarantineManager
         self.main_graph: List[Dict[str, Any]] = []
-        self.quarantine_zone: List[Dict[str, Any]] = []
+        # Phase 2: 将原始 list 替换为带动态演化的 QuarantineManager
+        self.quarantine_manager = QuarantineManager(
+            decay_factor=0.90,   # λ：每步衰减 10%，模拟社会遗忘
+            tau_promote=0.80,    # 晋升阈值（与 tau_accept 对齐）
+            tau_drop=0.20,       # 遗忘阈值（与 tau_reject 对齐）
+            max_age=30,          # 最多存活 30 个时间步
+            alpha=0.40,
+            beta=0.60,
+            initial_score=0.50,
+        )
         self.accepted_stream_facts: List[Dict[str, Any]] = []
-        self.ttl_days = 7  # 隔离区知识最大生存期（图谱时间：7天）
         
         # 4. 动态加载本体约束规则 (解决硬编码问题)
         self.ontology_rules = self._load_ontology_rules(Path(ontology_path))
@@ -99,7 +111,19 @@ class StreamingEnvironment:
         logger.info(f"Base Graph initialized with {len(self.main_graph)} facts.")
 
     def _calculate_semantic_conflict(self, fact: Dict[str, Any]) -> float:
-        """连续空间语义违背度计算 (NumPy 矩阵化加速)"""
+        """连续空间语义违背度计算 (NumPy 矩阵化加速)
+        
+        Phase 2 修复：冷启动（Cold Start）处理
+        -----------------------------------------
+        原 Bug（第113行）：当历史图谱中没有该主语的任何记录时，
+        直接 return 0.0，导致"既然不冲突，那就是真的"的错误放行（False Positive）。
+        
+        修复方案：先验嵌入注入（Prior Embedding Injection）
+        当 historical_objs 为空时，调用 VerificationAgent 进行外部搜索，
+        将搜索摘要作为"图谱先验"参与冲突计算，而非盲目返回 0。
+        若外部搜索也失败，则返回一个保守的中等置信度（0.5），
+        触发下游的不确定性路由（进入 Margin → Agent 辩论），而非直接放行。
+        """
         subject = fact.get("subject")
         relation = fact.get("relation")
         new_obj = fact.get("object", "")
@@ -109,8 +133,10 @@ class StreamingEnvironment:
             if f["subject"] == subject and f["relation"] == relation
         ]
         
+        # ── Phase 2 冷启动修复 ──────────────────────────────────────────────
         if not historical_objs:
-            return 0.0  
+            return self._handle_cold_start(fact, subject, relation, new_obj)
+        # ────────────────────────────────────────────────────────────────────
             
         new_emb = self.encoder.encode(new_obj) 
         hist_embs = self.encoder.encode(historical_objs)
@@ -121,6 +147,80 @@ class StreamingEnvironment:
         
         max_conflict = 1.0 - np.max(similarities)
         return float(max_conflict)
+
+    def _handle_cold_start(
+        self, fact: Dict[str, Any], subject: str, relation: str, new_obj: str
+    ) -> float:
+        """
+        冷启动处理器（Cold Start Handler）。
+        
+        历史图谱中不存在该主语的记录时，通过以下三层策略获取先验：
+        
+        Layer 1 - 图谱范围扩展：
+            查询同关系类型的其他实体，如果新对象与其他对象语义相近
+            则认为低冲突（知识类似）；若语义很远则认为存疑。
+        
+        Layer 2 - 外部先验搜索（RAG）：
+            若 Layer 1 无结果，调用 VerificationAgent 对该主语进行维基百科检索，
+            将摘要文本 encode 为先验嵌入，与 new_obj 计算语义距离。
+        
+        Layer 3 - 保守默认：
+            若 RAG 也失败，返回 0.5（中等不确定性），确保进入
+            Agent 辩论区（Margin of Uncertainty），而非盲目放行。
+        """
+        logger.debug(
+            f"[Cold-Start] No history for ({subject}, {relation}, ?). "
+            f"Activating prior injection for object='{new_obj}'."
+        )
+
+        # --- Layer 1: 同关系类型的图谱泛化先验 ---
+        same_relation_objs = [
+            f["object"] for f in self.main_graph
+            if f["relation"] == relation and str(f["object"]) != str(new_obj)
+        ]
+        if same_relation_objs:
+            new_emb = self.encoder.encode(new_obj)
+            prior_embs = self.encoder.encode(same_relation_objs[:20])  # 最多取20个避免过慢
+            new_emb_norm = new_emb / (np.linalg.norm(new_emb) + 1e-8)
+            prior_embs_norm = prior_embs / (np.linalg.norm(prior_embs, axis=1, keepdims=True) + 1e-8)
+            sims = np.dot(prior_embs_norm, new_emb_norm.T)
+            avg_sim = float(np.mean(sims))
+            # 如果新 obj 与同关系的其他 obj 语义相近 → 冲突低
+            # 如果语义差异很大 → 中等不确定性
+            cold_start_conflict = max(0.0, 0.6 - avg_sim)
+            logger.debug(
+                f"[Cold-Start] Layer 1 (relation-prior): avg_sim={avg_sim:.3f}, "
+                f"conflict={cold_start_conflict:.3f}"
+            )
+            return cold_start_conflict
+
+        # --- Layer 2: 外部 RAG 先验注入 ---
+        if self.verification_agent is not None:
+            try:
+                prior_text = self.verification_agent._retrieve_external_evidence(
+                    fact, context={}
+                )
+                if prior_text and "ERROR" not in prior_text and "No credible" not in prior_text:
+                    prior_emb = self.encoder.encode(prior_text[:512])   # 截断避免过长
+                    new_obj_emb = self.encoder.encode(new_obj)
+                    prior_emb_norm   = prior_emb    / (np.linalg.norm(prior_emb)    + 1e-8)
+                    new_obj_emb_norm = new_obj_emb  / (np.linalg.norm(new_obj_emb) + 1e-8)
+                    sim = float(np.dot(prior_emb_norm, new_obj_emb_norm))
+                    cold_start_conflict = max(0.0, 1.0 - sim) * 0.6  # 外部证据折半置信
+                    logger.debug(
+                        f"[Cold-Start] Layer 2 (RAG-prior): sim={sim:.3f}, "
+                        f"conflict={cold_start_conflict:.3f}"
+                    )
+                    return cold_start_conflict
+            except Exception as e:
+                logger.warning(f"[Cold-Start] Layer 2 RAG failed: {e}")
+
+        # --- Layer 3: 保守中性值（进入 Agent 辩论区）---
+        logger.debug(
+            f"[Cold-Start] Layer 3 (conservative default): returning 0.5 → "
+            f"will enter Margin of Uncertainty and trigger debate."
+        )
+        return 0.5
 
     def _calculate_structural_conflict(self, fact: Dict[str, Any]) -> float:
         """离散空间结构违背度计算 (基于动态加载的一阶逻辑约束)"""
@@ -168,47 +268,47 @@ class StreamingEnvironment:
             
         return "QUARANTINE"
 
-    def _sweep_quarantine_zone(self, current_date_str: str, newly_accepted_fact: Dict[str, Any] = None):
-        """隔离区反刍机制：过期清理与上下文关联触发重评"""
-        try:
-            current_date = datetime.strptime(current_date_str, "%Y-%m-%d")
-        except ValueError:
-            return # 时间戳解析失败则不执行过期清理
-            
-        still_quarantined = []
+    def _get_conflict_scores(self, fact: Dict[str, Any]) -> Tuple[float, float]:
+        """暴露给 QuarantineManager 的冲突计算接口（符合 conflict_fn 签名）。"""
+        d_sem    = self._calculate_semantic_conflict(fact)
+        d_struct = self._calculate_structural_conflict(fact)
+        return d_sem, d_struct
+
+    def _sweep_quarantine_zone(self, new_fact: Optional[Dict[str, Any]] = None):
+        """
+        Phase 2 版隔离区巡视：调用 QuarantineManager.tick() 驱动状态演化。
         
-        for q_fact in self.quarantine_zone:
-            # 1. 过期检查 (Expiration)
-            try:
-                q_date = datetime.strptime(q_fact.get("timestamp", ""), "%Y-%m-%d")
-                if (current_date - q_date).days > self.ttl_days:
-                    self.stats["quarantine_expired"] += 1
-                    continue # TTL 超时，当做孤证强制丢弃
-            except ValueError:
-                pass
-                
-            # 2. 智能触发重评 (Smart Re-evaluation via Context Intersections)
-            resolved = False
-            if newly_accepted_fact:
-                q_entities = {q_fact.get("subject"), q_fact.get("object")}
-                new_entities = {newly_accepted_fact.get("subject"), newly_accepted_fact.get("object")}
-                
-                if q_entities.intersection(new_entities):
-                    # 发现实体交集，唤醒大模型重新辩论
-                    decision = self._trigger_agent_debate(q_fact)
-                    if decision == "ACCEPT":
-                        self.main_graph.append(q_fact)
-                        self.accepted_stream_facts.append(q_fact)
-                        self.stats["quarantine_resolved_accept"] += 1
-                        resolved = True
-                    elif decision == "REJECT":
-                        self.stats["quarantine_resolved_reject"] += 1
-                        resolved = True
-            
-            if not resolved:
-                still_quarantined.append(q_fact)
-            
-        self.quarantine_zone = still_quarantined
+        替换原来基于 TTL 日期字符串解析的脆弱实现，改为：
+          1. tick() 触发数学演化（S(k,t) = λ·S(k,t-1) + ΔE - ΔC）
+          2. force_reevaluate() 对实体交集的知识触发上下文重评
+        """
+        # --- Step 1: 数学演化 tick ---
+        promoted, dropped = self.quarantine_manager.tick(
+            new_fact=new_fact,
+            conflict_fn=self._get_conflict_scores,
+        )
+
+        # 将晋升的知识并入主图谱
+        for fact in promoted:
+            self.main_graph.append(fact)
+            self.accepted_stream_facts.append(fact)
+            self.stats["quarantine_resolved_accept"] += 1
+
+        # 遗忘统计（区分 Drop vs Expire）
+        self.stats["quarantine_resolved_reject"] += self.quarantine_manager.total_dropped
+        self.stats["quarantine_expired"]          += self.quarantine_manager.total_expired
+
+        # --- Step 2: 上下文触发重评（实体交集机制）---
+        if new_fact is not None and self.verification_agent is not None:
+            rescued, rejected = self.quarantine_manager.force_reevaluate(
+                new_fact=new_fact,
+                debate_fn=lambda f: self._trigger_agent_debate(f),
+            )
+            for fact in rescued:
+                self.main_graph.append(fact)
+                self.accepted_stream_facts.append(fact)
+                self.stats["quarantine_resolved_accept"] += 1
+            self.stats["quarantine_resolved_reject"] += len(rejected)
 
     def step(self, fact: Dict[str, Any]):
         """处理单条流式数据的主执行循环"""
@@ -238,13 +338,15 @@ class StreamingEnvironment:
                 self.stats["debate_accepted"] += 1
                 is_accepted = True
             elif decision == "QUARANTINE":
-                self.quarantine_zone.append(fact)
+                # Phase 2: 使用 QuarantineManager.add() 替换原来的 list.append()
+                # initial_score 设为当前网关分数（保留数学语义）
+                self.quarantine_manager.add(fact, initial_score=score)
             else:
                 self.stats["debate_rejected"] += 1
 
-        # 在处理完当前事实后，执行隔离区巡视
-        current_timestamp = fact.get("timestamp", "")
-        self._sweep_quarantine_zone(current_timestamp, newly_accepted_fact=fact if is_accepted else None)
+        # Phase 2: 调用重构后的隔离区巡视（传入新事实用于 ΔE 计算）
+        newly_accepted = fact if is_accepted else None
+        self._sweep_quarantine_zone(new_fact=newly_accepted)
 
     def run_stream(self, stream_path: Path, output_path: Path):
         """流式数据的批处理入口"""
@@ -263,6 +365,8 @@ class StreamingEnvironment:
 
     def _print_final_report(self):
         """打印带 TPS、Latency 及隔离区指标的最终性能报告"""
+        q_stats = self.quarantine_manager.get_stats()
+
         logger.info("\n" + "="*40)
         logger.info("STREAMKGC EXECUTION REPORT")
         logger.info("="*40)
@@ -273,10 +377,12 @@ class StreamingEnvironment:
         logger.info(f"Debate Accepted       : {self.stats['debate_accepted']}")
         logger.info(f"Debate Rejected       : {self.stats['debate_rejected']}")
         logger.info("-" * 40)
-        logger.info(f"Facts in Quarantine   : {len(self.quarantine_zone)} (Currently Pending)")
-        logger.info(f"Q-Zone Resolved (Acc) : {self.stats['quarantine_resolved_accept']} (Saved by context)")
-        logger.info(f"Q-Zone Resolved (Rej) : {self.stats['quarantine_resolved_reject']} (Rejected by context)")
-        logger.info(f"Q-Zone Expired (Drop) : {self.stats['quarantine_expired']} (TTL Exceeded)")
+        logger.info(f"Facts in Quarantine   : {q_stats['quarantine_current_size']} (Currently Pending)")
+        logger.info(f"Q-Zone Total Added    : {q_stats['quarantine_total_added']}")
+        logger.info(f"Q-Zone Promoted (Acc) : {q_stats['quarantine_total_promoted']} (Score > τ_promote)")
+        logger.info(f"Q-Zone Dropped  (Rej) : {q_stats['quarantine_total_dropped']} (Score < τ_drop)")
+        logger.info(f"Q-Zone Expired  (TTL) : {q_stats['quarantine_total_expired']} (Age > max_age)")
+        logger.info(f"Quarantine Hit Rate   : {q_stats['quarantine_hit_rate_%']:.2f}%  ← QHR 论文指标")
         
         savings = (1 - (self.stats['routed_to_debate'] / self.stats['total_streamed'])) * 100 if self.stats['total_streamed'] > 0 else 0
         logger.info("-" * 40)
