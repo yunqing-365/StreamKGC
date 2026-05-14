@@ -1,0 +1,26 @@
+{
+  "StreamKGC": {
+    "api_calls": 64,
+    "cost_savings_pct": 87.2
+  },
+  "Vanilla_LLM": {
+    "api_calls": 500,
+    "cost_savings_pct": 0.0
+  },
+  "Self_Refine": {
+    "api_calls": 1000,
+    "cost_savings_pct": -100.0
+  },
+  "Multi_Agent_Vote": {
+    "api_calls": 1500,
+    "cost_savings_pct": -200.0
+  },
+  "Single_RAG": {
+    "api_calls": 1500,
+    "cost_savings_pct": -200.0
+  },
+  "Closed_World": {
+    "api_calls": 500,
+    "cost_savings_pct": 0.0
+  }
+}

@@ -18,6 +18,8 @@ from sentence_transformers import SentenceTransformer
 # Phase 2: 引入 QuarantineManager 替换原始 list
 from src.env.quarantine_manager import QuarantineManager
 
+from concurrent.futures import ThreadPoolExecutor
+import concurrent.futures
 # 假设你的 Agent 模块存放在 src.agents 目录下
 try:
     from src.agents.verification_agent import VerificationAgent
@@ -403,5 +405,5 @@ class StreamingEnvironment:
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s - [%(levelname)s] - %(message)s")
     env = StreamingEnvironment()
-    # env.load_base_graph(Path("data/processed/base_graph.jsonl"))
-    # env.run_stream(Path("data/streaming/adversarial_stream.jsonl"), Path("data/processed/stream_output.jsonl"))
+    env.load_base_graph(Path("data/processed/base_graph.jsonl"))
+    env.run_stream(Path("data/streaming/adversarial_stream.jsonl"), Path("data/processed/stream_output.jsonl"))

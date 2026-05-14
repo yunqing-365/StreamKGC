@@ -1,39 +1,441 @@
-{"id": "fact_2210", "subject": "123", "relation": "8", "object": "0", "timestamp": "2014-02-18", "ground_truth": true}
-{"id": "fact_2211", "subject": "0", "relation": "15", "object": "31", "timestamp": "2014-02-18", "ground_truth": true}
-{"id": "fact_2212", "subject": "1573", "relation": "65", "object": "1", "timestamp": "2014-02-18", "ground_truth": true}
-{"id": "fact_2213", "subject": "53", "relation": "38", "object": "8", "timestamp": "2014-02-18", "ground_truth": true}
-{"id": "fact_2214", "subject": "53", "relation": "38", "object": "0", "timestamp": "2014-02-18", "ground_truth": true}
-{"id": "fact_2215", "subject": "7", "relation": "4", "object": "USA", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Semantic_Confusion"}
-{"id": "fact_2216", "subject": "0", "relation": "31", "object": "China", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Semantic_Confusion"}
-{"id": "fact_2217", "subject": "334", "relation": "2", "object": "386", "timestamp": "2014-02-18", "ground_truth": true}
-{"id": "fact_2218", "subject": "0", "relation": "18", "object": "35", "timestamp": "2014-02-18", "ground_truth": true}
-{"id": "fact_2219", "subject": "24", "relation": "18", "object": "35", "timestamp": "2014-02-18", "ground_truth": true}
-{"id": "fact_2221", "subject": "71", "relation": "6", "object": "43", "timestamp": "2014-02-18", "ground_truth": true}
-{"id": "fact_2222", "subject": "43", "relation": "5", "object": "71", "timestamp": "2014-02-18", "ground_truth": true}
-{"id": "fact_2223", "subject": "7", "relation": "6", "object": "43", "timestamp": "2014-02-18", "ground_truth": true}
-{"id": "fact_2224", "subject": "43", "relation": "Born_in", "object": "7", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
-{"id": "fact_2224", "subject": "43", "relation": "5", "object": "7", "timestamp": "2014-02-18", "ground_truth": true}
-{"id": "fact_2225", "subject": "71", "relation": "1", "object": "Elon Musk", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Semantic_Confusion"}
-{"id": "fact_2226", "subject": "210", "relation": "1", "object": "71", "timestamp": "2014-02-18", "ground_truth": true}
-{"id": "fact_2227", "subject": "55", "relation": "4", "object": "38", "timestamp": "2014-02-18", "ground_truth": true}
-{"id": "fact_2228", "subject": "1", "relation": "21", "object": "26", "timestamp": "2014-02-18", "ground_truth": true}
-{"id": "fact_2229", "subject": "48", "relation": "0", "object": "2", "timestamp": "2014-02-18", "ground_truth": true}
-{"id": "fact_2230", "subject": "48", "relation": "0", "object": "101", "timestamp": "2014-02-18", "ground_truth": true}
-{"id": "fact_2231", "subject": "16", "relation": "20", "object": "0", "timestamp": "2014-02-18", "ground_truth": true}
-{"id": "fact_2232", "subject": "443", "relation": "0", "object": "1", "timestamp": "2014-02-18", "ground_truth": true}
-{"id": "fact_2233", "subject": "3908", "relation": "0", "object": "180", "timestamp": "2014-02-18", "ground_truth": true}
-{"id": "fact_2234", "subject": "2120", "relation": "0", "object": "1", "timestamp": "2014-02-18", "ground_truth": true}
-{"id": "fact_2235", "subject": "2120", "relation": "66", "object": "0", "timestamp": "2014-02-18", "ground_truth": true}
-{"id": "fact_2236", "subject": "278", "relation": "2", "object": "7", "timestamp": "2014-02-18", "ground_truth": true}
-{"id": "fact_2237", "subject": "61", "relation": "4", "object": "0", "timestamp": "2014-02-18", "ground_truth": true}
-{"id": "fact_2238", "subject": "61", "relation": "25", "object": "0", "timestamp": "2014-02-18", "ground_truth": true}
-{"id": "fact_2239", "subject": "2910", "relation": "0", "object": "Meta", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Semantic_Confusion"}
-{"id": "fact_2240", "subject": "8", "relation": "4", "object": "1", "timestamp": "2014-02-18", "ground_truth": true}
-{"id": "fact_2241", "subject": "233", "relation": "0", "object": "1", "timestamp": "2014-02-18", "ground_truth": true}
-{"id": "fact_2242", "subject": "2", "relation": "10", "object": "6", "timestamp": "2014-02-18", "ground_truth": true}
-{"id": "fact_2243", "subject": "19", "relation": "0", "object": "2", "timestamp": "2014-02-18", "ground_truth": true}
-{"id": "fact_2244", "subject": "0", "relation": "73", "object": "2", "timestamp": "2014-02-18", "ground_truth": true}
-{"id": "fact_2245", "subject": "18", "relation": "28", "object": "0", "timestamp": "2014-02-18", "ground_truth": true}
-{"id": "fact_2246", "subject": "25", "relation": "50", "object": "China", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Semantic_Confusion"}
-{"id": "fact_2247", "subject": "3", "relation": "0", "object": "18", "timestamp": "2014-02-18", "ground_truth": true}
-{"id": "fact_2249", "subject": "256", "relation": "1", "object": "294", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2210", "subject": "Entity_123", "relation": "Investigate", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2211", "subject": "Entity_0", "relation": "Reduce_relations", "object": "Entity_31", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2212", "subject": "Entity_1573", "relation": "Declare_state_of_emergency", "object": "Entity_1", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2213", "subject": "Entity_53", "relation": "Seize", "object": "Entity_8", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2214", "subject": "Entity_53", "relation": "Seize", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2215", "subject": "Entity_7", "relation": "Engage_in_diplomatic_cooperation", "object": "Entity_1", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2216", "subject": "Entity_0", "relation": "Demand_rights", "object": "China", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Semantic_Confusion"}
+{"id": "fact_2217", "subject": "Entity_334", "relation": "Express_intent_to_cooperate", "object": "Entity_386", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2218", "subject": "Entity_0", "relation": "Fight", "object": "Entity_35", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2219", "subject": "Entity_24", "relation": "Fight", "object": "Entity_35", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2220", "subject": "Entity_45", "relation": "Make_statement", "object": "Entity_851", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2221", "subject": "Entity_71", "relation": "Provide_aid", "object": "Entity_43", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2222", "subject": "Entity_43", "relation": "Engage_in_material_cooperation", "object": "Entity_71", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2223", "subject": "Entity_7", "relation": "Provide_aid", "object": "Entity_43", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2224", "subject": "Entity_43", "relation": "Born_in", "object": "Entity_7", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2224", "subject": "Entity_43", "relation": "Engage_in_material_cooperation", "object": "Entity_7", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2225", "subject": "Entity_71", "relation": "Appeal", "object": "Entity_210", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2226", "subject": "Entity_210", "relation": "Appeal", "object": "Entity_71", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2227", "subject": "Entity_55", "relation": "Engage_in_diplomatic_cooperation", "object": "Entity_38", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2228", "subject": "Entity_1", "relation": "Appeal_for_aid", "object": "Entity_26", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2229", "subject": "Entity_48", "relation": "Make_statement", "object": "Entity_2", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2230", "subject": "Entity_48", "relation": "Make_statement", "object": "Entity_101", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2231", "subject": "Entity_16", "relation": "Make_public_statement", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2232", "subject": "Entity_443", "relation": "Make_statement", "object": "Entity_1", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2233", "subject": "Entity_3908", "relation": "Make_statement", "object": "Entity_180", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2234", "subject": "Entity_2120", "relation": "Make_statement", "object": "Entity_1", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2235", "subject": "Entity_2120", "relation": "Break_relations", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2236", "subject": "Entity_278", "relation": "Express_intent_to_cooperate", "object": "Entity_7", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2237", "subject": "Entity_61", "relation": "Engage_in_diplomatic_cooperation", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2238", "subject": "Entity_61", "relation": "Provide_economic_aid", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2239", "subject": "Entity_2910", "relation": "Make_statement", "object": "Meta", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Semantic_Confusion"}
+{"id": "fact_2240", "subject": "Entity_8", "relation": "Engage_in_diplomatic_cooperation", "object": "Entity_1", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2241", "subject": "Entity_233", "relation": "Make_statement", "object": "Entity_1", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2242", "subject": "Entity_2", "relation": "Disapprove", "object": "Entity_6", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2243", "subject": "Entity_19", "relation": "Make_statement", "object": "Entity_2", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2244", "subject": "Entity_0", "relation": "Conduct_genocide", "object": "Entity_2", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2245", "subject": "Entity_18", "relation": "Return_displaced_persons", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2246", "subject": "Entity_25", "relation": "Mediate", "object": "China", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Semantic_Confusion"}
+{"id": "fact_2247", "subject": "Entity_3", "relation": "Make_statement", "object": "Entity_18", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2248", "subject": "Entity_294", "relation": "Appeal", "object": "Entity_256", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2249", "subject": "Entity_256", "relation": "Appeal", "object": "Entity_294", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2250", "subject": "Entity_256", "relation": "Demand", "object": "Entity_617", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2251", "subject": "Entity_2219", "relation": "Demand", "object": "Entity_1", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2252", "subject": "Entity_5", "relation": "Disapprove", "object": "Entity_60", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2253", "subject": "Entity_60", "relation": "Reject", "object": "Entity_5", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2254", "subject": "Entity_0", "relation": "Demand", "object": "Entity_5100", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2255", "subject": "Entity_38", "relation": "Make_public_statement", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2256", "subject": "Entity_38", "relation": "Make_public_statement", "object": "Entity_37", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2257", "subject": "Entity_11", "relation": "Make_statement", "object": "Entity_294", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2258", "subject": "Entity_3", "relation": "Withdraw_military", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2259", "subject": "Entity_28", "relation": "Born_in", "object": "Entity_2654", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2259", "subject": "Entity_28", "relation": "Make_statement", "object": "Entity_2654", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2260", "subject": "Entity_2", "relation": "Disapprove", "object": "Entity_70", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2261", "subject": "Entity_2", "relation": "Born_in", "object": "Entity_23", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2261", "subject": "Entity_2", "relation": "Disapprove", "object": "Entity_23", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2262", "subject": "Entity_27", "relation": "Engage_in_material_cooperation", "object": "Entity_144", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2263", "subject": "Entity_144", "relation": "Provide_aid", "object": "Entity_27", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2264", "subject": "Entity_545", "relation": "Seize", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2265", "subject": "Entity_197", "relation": "Make_statement", "object": "Entity_188", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2266", "subject": "Entity_197", "relation": "Yield", "object": "France", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Semantic_Confusion"}
+{"id": "fact_2268", "subject": "Entity_5088", "relation": "Make_statement", "object": "Entity_309", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2269", "subject": "Entity_2", "relation": "Investigate", "object": "Entity_3815", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2270", "subject": "Entity_2", "relation": "Investigate", "object": "Entity_26", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2271", "subject": "Entity_1", "relation": "Make_statement", "object": "Entity_9", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2272", "subject": "Entity_68", "relation": "Reject", "object": "Entity_798", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2273", "subject": "Entity_798", "relation": "Disapprove", "object": "Entity_68", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2274", "subject": "Entity_60", "relation": "Make_statement", "object": "Entity_68", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2275", "subject": "Entity_4101", "relation": "Make_statement", "object": "Entity_28", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2276", "subject": "Entity_416", "relation": "Appeal", "object": "China", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Semantic_Confusion"}
+{"id": "fact_2277", "subject": "Entity_82", "relation": "Appeal", "object": "Entity_416", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2278", "subject": "Entity_208", "relation": "Engage_in_material_cooperation", "object": "Entity_266", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2279", "subject": "Entity_266", "relation": "Provide_aid", "object": "Entity_208", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2280", "subject": "Entity_122", "relation": "Protest", "object": "Entity_8", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2281", "subject": "Entity_791", "relation": "Yield", "object": "Entity_15", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2282", "subject": "Entity_791", "relation": "Born_in", "object": "Entity_7", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2282", "subject": "Entity_791", "relation": "Demand", "object": "Entity_7", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2283", "subject": "Entity_8", "relation": "Protest", "object": "Entity_122", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2284", "subject": "Entity_1108", "relation": "Engage_in_material_cooperation", "object": "Entity_7", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2285", "subject": "Entity_7", "relation": "Provide_aid", "object": "Entity_1108", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2286", "subject": "Entity_7", "relation": "Make_statement", "object": "Entity_169", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2287", "subject": "Entity_1", "relation": "Demand", "object": "Entity_55", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2288", "subject": "Entity_1", "relation": "Demand", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2289", "subject": "Entity_110", "relation": "Express_intent_to_cooperate", "object": "Entity_564", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2290", "subject": "Entity_185", "relation": "Born_in", "object": "Entity_564", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2290", "subject": "Entity_185", "relation": "Express_intent_to_cooperate", "object": "Entity_564", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2291", "subject": "Entity_3820", "relation": "Provide_aid", "object": "Entity_107", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2292", "subject": "Entity_107", "relation": "Engage_in_material_cooperation", "object": "Entity_3820", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2293", "subject": "Entity_124", "relation": "Protest", "object": "Google", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Semantic_Confusion"}
+{"id": "fact_2294", "subject": "Entity_43", "relation": "Protest", "object": "Entity_124", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2295", "subject": "Entity_805", "relation": "Make_statement", "object": "Entity_124", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2296", "subject": "Entity_43", "relation": "Torture", "object": "Entity_124", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2297", "subject": "Entity_43", "relation": "Torture", "object": "Entity_236", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2298", "subject": "Entity_273", "relation": "Consult", "object": "Japan", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Semantic_Confusion"}
+{"id": "fact_2299", "subject": "Entity_5087", "relation": "Make_statement", "object": "Entity_7", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2300", "subject": "Entity_122", "relation": "Make_statement", "object": "Entity_8", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2301", "subject": "Entity_67", "relation": "Demand_rights", "object": "Entity_4", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2302", "subject": "Entity_6", "relation": "Engage_in_material_cooperation", "object": "Entity_22", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2303", "subject": "Entity_22", "relation": "Founder_of", "object": "Entity_6", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2303", "subject": "Entity_22", "relation": "Provide_aid", "object": "Entity_6", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2304", "subject": "Entity_122", "relation": "Demand", "object": "Entity_15", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2305", "subject": "Entity_81", "relation": "Assault", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2306", "subject": "Entity_81", "relation": "Make_statement", "object": "Entity_43", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2307", "subject": "Entity_805", "relation": "Provide_aid", "object": "Entity_43", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2308", "subject": "Entity_43", "relation": "Engage_in_material_cooperation", "object": "Entity_805", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2310", "subject": "Entity_242", "relation": "Consult", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2311", "subject": "Entity_42", "relation": "Engage_in_unconventional_mass_violence", "object": "Entity_4000", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2312", "subject": "Entity_554", "relation": "Conduct_air_strike", "object": "Entity_35", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2313", "subject": "Entity_739", "relation": "Demand", "object": "Entity_1", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2314", "subject": "Entity_1", "relation": "Investigate", "object": "Entity_739", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2315", "subject": "Entity_5", "relation": "Conduct_suicide_bombing", "object": "Entity_178", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2316", "subject": "Entity_2", "relation": "Yield", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2317", "subject": "Entity_7", "relation": "Make_statement", "object": "Entity_8", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2318", "subject": "Entity_15", "relation": "Threaten", "object": "Entity_17", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2319", "subject": "Entity_17", "relation": "Threaten", "object": "Entity_15", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2320", "subject": "Entity_92", "relation": "Appeal", "object": "Entity_32", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2321", "subject": "Entity_32", "relation": "Founder_of", "object": "Entity_93", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2321", "subject": "Entity_32", "relation": "Consult", "object": "Entity_93", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2322", "subject": "Entity_32", "relation": "Appeal", "object": "Entity_92", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2323", "subject": "Entity_15", "relation": "Engage_in_material_cooperation", "object": "Entity_657", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2324", "subject": "Entity_657", "relation": "Provide_aid", "object": "Entity_15", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2325", "subject": "Entity_657", "relation": "Reduce_relations", "object": "China", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Semantic_Confusion"}
+{"id": "fact_2327", "subject": "Entity_416", "relation": "Engage_in_diplomatic_cooperation_2", "object": "Entity_7644", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2328", "subject": "Entity_7644", "relation": "Engage_in_diplomatic_cooperation_2", "object": "Entity_416", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2329", "subject": "Entity_8645", "relation": "Make_statement", "object": "Entity_4644", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2330", "subject": "Entity_9", "relation": "Express_intent_to_cooperate", "object": "Entity_3", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2331", "subject": "Entity_19", "relation": "Make_statement", "object": "Entity_211", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2332", "subject": "Entity_2", "relation": "Investigate", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2334", "subject": "Entity_208", "relation": "Born_in", "object": "Entity_1434", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2334", "subject": "Entity_208", "relation": "Engage_in_material_cooperation", "object": "Entity_1434", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2335", "subject": "Entity_1434", "relation": "Provide_aid", "object": "Entity_208", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2336", "subject": "Entity_208", "relation": "Make_statement", "object": "Entity_1434", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2337", "subject": "Entity_15", "relation": "Abduct", "object": "Entity_7", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2338", "subject": "Entity_0", "relation": "Reject", "object": "Entity_2", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2339", "subject": "Entity_13", "relation": "Conduct_bombing", "object": "Entity_2", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2340", "subject": "Entity_5", "relation": "Conduct_bombing", "object": "Entity_2", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2341", "subject": "Entity_10", "relation": "Make_statement", "object": "Entity_564", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2342", "subject": "Entity_4079", "relation": "Yield", "object": "Entity_354", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2343", "subject": "Entity_844", "relation": "Make_statement", "object": "Entity_201", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2344", "subject": "Entity_249", "relation": "Make_statement", "object": "Entity_188", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2345", "subject": "Entity_24", "relation": "Fight", "object": "Entity_32", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2346", "subject": "Entity_93", "relation": "Appeal", "object": "Entity_32", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2347", "subject": "Entity_32", "relation": "Appeal", "object": "Entity_93", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2348", "subject": "Entity_51", "relation": "Engage_in_material_cooperation", "object": "Entity_32", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2349", "subject": "Entity_32", "relation": "Provide_aid", "object": "Entity_51", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2350", "subject": "Entity_76", "relation": "Make_statement", "object": "Entity_24", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2351", "subject": "Entity_5", "relation": "Founder_of", "object": "Entity_178", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2352", "subject": "Entity_19", "relation": "Make_statement", "object": "Entity_5", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2353", "subject": "Entity_13", "relation": "Investigate", "object": "Entity_1819", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2354", "subject": "Entity_15", "relation": "Engage_in_material_cooperation", "object": "Entity_32", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2355", "subject": "Entity_32", "relation": "Provide_aid", "object": "Entity_15", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2356", "subject": "Entity_92", "relation": "Appeal", "object": "Entity_17", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2357", "subject": "Entity_17", "relation": "Appeal", "object": "Entity_92", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2358", "subject": "Entity_509", "relation": "Appeal", "object": "Entity_32", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2359", "subject": "Entity_32", "relation": "Appeal", "object": "Entity_509", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2360", "subject": "Entity_7", "relation": "Provide_aid", "object": "Entity_3", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2361", "subject": "Entity_3", "relation": "Engage_in_material_cooperation", "object": "Entity_7", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2362", "subject": "Entity_60", "relation": "Reject", "object": "Entity_164", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2363", "subject": "Entity_2558", "relation": "Make_statement", "object": "Entity_6", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2364", "subject": "Entity_73", "relation": "Impose_restrictions", "object": "Entity_122", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2365", "subject": "Entity_0", "relation": "Express_intent_to_meet_or_negotiate", "object": "Entity_1075", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2366", "subject": "Entity_169", "relation": "Engage_in_diplomatic_cooperation", "object": "Entity_105", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2367", "subject": "Entity_796", "relation": "Make_statement", "object": "Microsoft", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Semantic_Confusion"}
+{"id": "fact_2368", "subject": "Entity_923", "relation": "Make_statement", "object": "Entity_107", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2369", "subject": "Entity_38", "relation": "Disapprove", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2370", "subject": "Entity_6", "relation": "Engage_in_diplomatic_cooperation", "object": "Entity_4", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2371", "subject": "Entity_0", "relation": "CEO_of", "object": "Entity_2", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2371", "subject": "Entity_0", "relation": "Threaten_with_force", "object": "Entity_2", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2372", "subject": "Entity_2", "relation": "CEO_of", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2372", "subject": "Entity_2", "relation": "Disapprove", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2373", "subject": "Entity_0", "relation": "Impose_administrative_sanctions", "object": "Entity_38", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2374", "subject": "Entity_33", "relation": "Investigate", "object": "Entity_209", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2375", "subject": "Entity_1365", "relation": "CEO_of", "object": "Entity_209", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2375", "subject": "Entity_1365", "relation": "Investigate", "object": "Entity_209", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2376", "subject": "Entity_1057", "relation": "Investigate", "object": "Entity_209", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2377", "subject": "Entity_1123", "relation": "Demand", "object": "China", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Semantic_Confusion"}
+{"id": "fact_2378", "subject": "Entity_3449", "relation": "Make_diplomatic_visit", "object": "Entity_266", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2379", "subject": "Entity_0", "relation": "Express_intent_to_cooperate", "object": "Entity_273", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2380", "subject": "Entity_204", "relation": "Make_statement", "object": "Entity_4246", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2381", "subject": "Entity_69", "relation": "Disapprove", "object": "Entity_60", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2382", "subject": "Entity_60", "relation": "Reject", "object": "Entity_69", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2383", "subject": "Entity_11", "relation": "Investigate", "object": "Entity_2", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2384", "subject": "Entity_2", "relation": "Reduce_relations", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2385", "subject": "Entity_7", "relation": "Make_statement", "object": "Entity_105", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2386", "subject": "Entity_43", "relation": "Use_chemical_weapons", "object": "Entity_898", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2387", "subject": "Entity_974", "relation": "Demand", "object": "Entity_1", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2388", "subject": "Entity_974", "relation": "Express_intent_to_cooperate", "object": "Entity_553", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2389", "subject": "Entity_24", "relation": "Threaten_with_force", "object": "Entity_2", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2390", "subject": "Entity_2", "relation": "Disapprove", "object": "Entity_24", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2391", "subject": "Entity_24", "relation": "Engage_in_diplomatic_cooperation", "object": "Meta", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Semantic_Confusion"}
+{"id": "fact_2392", "subject": "Entity_2", "relation": "Praise_or_endorse", "object": "Entity_24", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2393", "subject": "Entity_2", "relation": "Yield", "object": "Entity_53", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2394", "subject": "Entity_38", "relation": "Disapprove", "object": "Entity_53", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2395", "subject": "Entity_53", "relation": "Born_in", "object": "Entity_38", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2395", "subject": "Entity_53", "relation": "Disapprove", "object": "Entity_38", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2396", "subject": "Entity_366", "relation": "Express_intent_to_cooperate", "object": "Entity_102", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2397", "subject": "Entity_366", "relation": "Express_intent_to_cooperate", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2398", "subject": "Entity_399", "relation": "Appeal", "object": "Entity_7", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2399", "subject": "Entity_7", "relation": "Born_in", "object": "Entity_399", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2399", "subject": "Entity_7", "relation": "Appeal", "object": "Entity_399", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2400", "subject": "Entity_568", "relation": "Make_statement", "object": "Entity_722", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2401", "subject": "Entity_314", "relation": "Born_in", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2401", "subject": "Entity_314", "relation": "Yield", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2402", "subject": "Entity_28", "relation": "Make_statement", "object": "Entity_122", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2403", "subject": "Entity_7", "relation": "Make_statement", "object": "Entity_680", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2404", "subject": "Entity_57", "relation": "Make_statement", "object": "Entity_1678", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2405", "subject": "Entity_66", "relation": "Yield", "object": "Entity_13", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2406", "subject": "Entity_10315", "relation": "Make_statement", "object": "Entity_1081", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2407", "subject": "Entity_71", "relation": "Make_statement", "object": "Entity_8", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2408", "subject": "Entity_71", "relation": "Engage_in_diplomatic_cooperation_2", "object": "Entity_2900", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2409", "subject": "Entity_2900", "relation": "Engage_in_diplomatic_cooperation_2", "object": "Entity_71", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2410", "subject": "Entity_71", "relation": "Make_statement", "object": "Entity_84", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2411", "subject": "Entity_71", "relation": "Engage_in_diplomatic_cooperation", "object": "Entity_1", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2412", "subject": "Entity_7", "relation": "Engage_in_diplomatic_cooperation", "object": "Entity_8", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2413", "subject": "Entity_104", "relation": "Reject", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2414", "subject": "Entity_0", "relation": "Reject", "object": "Entity_104", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2415", "subject": "Entity_11", "relation": "Investigate", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2416", "subject": "Entity_2826", "relation": "Make_statement", "object": "Entity_155", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2417", "subject": "Entity_17", "relation": "Consult", "object": "Entity_45", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2418", "subject": "Entity_484", "relation": "Impose_restrictions", "object": "France", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Semantic_Confusion"}
+{"id": "fact_2419", "subject": "Entity_0", "relation": "Express_intent_to_cooperate", "object": "Entity_484", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2420", "subject": "Entity_209", "relation": "Fight", "object": "Entity_35", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2421", "subject": "Entity_0", "relation": "Reject", "object": "Entity_38", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2422", "subject": "Entity_24", "relation": "Threaten_with_force", "object": "Entity_38", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2423", "subject": "Entity_109", "relation": "Make_public_statement", "object": "Entity_54", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2424", "subject": "Entity_5", "relation": "Make_public_statement", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2425", "subject": "Entity_0", "relation": "Threaten_with_force", "object": "Entity_5", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2426", "subject": "Entity_1130", "relation": "Consult", "object": "Entity_564", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2427", "subject": "Entity_1", "relation": "Make_statement", "object": "Entity_374", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2428", "subject": "Entity_5051", "relation": "Make_statement", "object": "Entity_374", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2429", "subject": "Entity_8", "relation": "Capital_of", "object": "Entity_105", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2429", "subject": "Entity_8", "relation": "Express_intent_to_cooperate", "object": "Entity_105", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2430", "subject": "Entity_535", "relation": "Impose_embargo", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2431", "subject": "Entity_535", "relation": "Demand", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2432", "subject": "Entity_535", "relation": "Express_intent_to_cooperate", "object": "Entity_38", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2433", "subject": "Entity_13", "relation": "Demand_policy_change", "object": "Entity_277", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2434", "subject": "Entity_473", "relation": "CEO_of", "object": "Entity_60", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2434", "subject": "Entity_473", "relation": "Demand", "object": "Entity_60", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2435", "subject": "Entity_52", "relation": "Appeal", "object": "Entity_249", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2436", "subject": "Entity_249", "relation": "Born_in", "object": "Entity_52", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2436", "subject": "Entity_249", "relation": "Appeal", "object": "Entity_52", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2437", "subject": "Entity_554", "relation": "Demand", "object": "Entity_313", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2438", "subject": "Entity_554", "relation": "Reduce_relations", "object": "Entity_1", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2439", "subject": "Entity_1991", "relation": "Make_statement", "object": "Entity_133", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2440", "subject": "Entity_10089", "relation": "Appeal", "object": "Entity_804", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2441", "subject": "Entity_804", "relation": "Appeal", "object": "Entity_10089", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2442", "subject": "Entity_804", "relation": "Capital_of", "object": "Entity_52", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2442", "subject": "Entity_804", "relation": "Make_statement", "object": "Entity_52", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2443", "subject": "Entity_739", "relation": "Express_intent_to_cooperate", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2444", "subject": "Entity_125", "relation": "Demand", "object": "Entity_739", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2445", "subject": "Entity_421", "relation": "Make_statement", "object": "Entity_1", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2446", "subject": "Entity_421", "relation": "Make_statement", "object": "Entity_125", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2447", "subject": "Entity_938", "relation": "Express_intent_to_meet_or_negotiate", "object": "Entity_79", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2448", "subject": "Entity_345", "relation": "Make_statement", "object": "Entity_2823", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2449", "subject": "Entity_0", "relation": "Express_intent_to_cooperate", "object": "Entity_54", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2450", "subject": "Entity_25", "relation": "Demand_information", "object": "Entity_18", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2451", "subject": "Entity_315", "relation": "Express_intent_to_cooperate", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2452", "subject": "Entity_315", "relation": "Make_statement", "object": "Entity_33", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2453", "subject": "Entity_5504", "relation": "Born_in", "object": "Entity_3048", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2453", "subject": "Entity_5504", "relation": "Appeal", "object": "Entity_3048", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2454", "subject": "Entity_3048", "relation": "Appeal", "object": "Entity_5504", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2455", "subject": "Entity_1", "relation": "Express_intent_to_cooperate", "object": "Entity_141", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2456", "subject": "Entity_0", "relation": "Express_intent_to_cooperate", "object": "Entity_141", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2457", "subject": "Entity_33", "relation": "Appeal", "object": "Entity_148", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2458", "subject": "Entity_33", "relation": "Appeal", "object": "Entity_132", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2459", "subject": "Entity_148", "relation": "CEO_of", "object": "Entity_33", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2459", "subject": "Entity_148", "relation": "Appeal", "object": "Entity_33", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2460", "subject": "Entity_148", "relation": "Appeal", "object": "Entity_132", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2461", "subject": "Entity_132", "relation": "Make_statement", "object": "Entity_33", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2462", "subject": "Entity_132", "relation": "Born_in", "object": "Entity_33", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2462", "subject": "Entity_132", "relation": "Appeal", "object": "Entity_33", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2463", "subject": "Entity_132", "relation": "Appeal", "object": "Entity_148", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2464", "subject": "Entity_332", "relation": "Make_statement", "object": "Entity_33", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2465", "subject": "Entity_456", "relation": "Provide_sanctuary", "object": "Entity_1", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2466", "subject": "Entity_38", "relation": "Disapprove", "object": "Entity_25", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2467", "subject": "Entity_0", "relation": "Reject", "object": "Entity_25", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2468", "subject": "Entity_25", "relation": "Reject", "object": "Entity_5", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2469", "subject": "Entity_5", "relation": "Disapprove", "object": "Entity_25", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2470", "subject": "Entity_138", "relation": "Reduce_relations", "object": "Entity_5", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2471", "subject": "Entity_28", "relation": "CEO_of", "object": "Entity_37", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2471", "subject": "Entity_28", "relation": "Make_statement", "object": "Entity_37", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2472", "subject": "Entity_71", "relation": "Yield_position", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2473", "subject": "Entity_170", "relation": "Born_in", "object": "Entity_148", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2473", "subject": "Entity_170", "relation": "Consult", "object": "Entity_148", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2474", "subject": "Entity_7", "relation": "Consult", "object": "Entity_148", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2475", "subject": "Entity_9", "relation": "Engage_in_diplomatic_cooperation", "object": "Entity_108", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2476", "subject": "Entity_108", "relation": "Born_in", "object": "Entity_7", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2476", "subject": "Entity_108", "relation": "Engage_in_material_cooperation", "object": "Entity_7", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2477", "subject": "Entity_7", "relation": "Provide_aid", "object": "Entity_108", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2478", "subject": "Entity_287", "relation": "Use_conventional_military_force", "object": "Entity_835", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2479", "subject": "Entity_12", "relation": "Yield", "object": "Entity_28", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2480", "subject": "Entity_12", "relation": "Yield", "object": "Entity_2", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2481", "subject": "Entity_382", "relation": "Capital_of", "object": "Entity_3", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2481", "subject": "Entity_382", "relation": "Provide_aid", "object": "Entity_3", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2482", "subject": "Entity_3", "relation": "Engage_in_material_cooperation", "object": "Entity_382", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2483", "subject": "Entity_19", "relation": "Make_statement", "object": "Entity_72", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2484", "subject": "Entity_265", "relation": "Appeal", "object": "Entity_1", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2485", "subject": "Entity_1", "relation": "Appeal", "object": "Entity_265", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2486", "subject": "Entity_2182", "relation": "Make_statement", "object": "Entity_3551", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2487", "subject": "Entity_2", "relation": "Express_intent_to_cooperate", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2488", "subject": "Entity_329", "relation": "Express_intent_to_meet_or_negotiate", "object": "Entity_215", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2489", "subject": "Entity_294", "relation": "Make_statement", "object": "Entity_215", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2490", "subject": "Entity_2303", "relation": "Make_statement", "object": "Entity_111", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2491", "subject": "Entity_923", "relation": "Reduce_relations", "object": "Entity_1", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2492", "subject": "Entity_88", "relation": "Receive_economic_aid", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2493", "subject": "Entity_2", "relation": "Impose_administrative_sanctions", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2494", "subject": "Entity_181", "relation": "Disapprove", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2495", "subject": "Entity_7", "relation": "Consult", "object": "Entity_108", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2496", "subject": "Entity_63", "relation": "Appeal", "object": "Entity_103", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2497", "subject": "Entity_103", "relation": "Appeal", "object": "Entity_63", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2498", "subject": "Entity_0", "relation": "Demand_information", "object": "Entity_279", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2499", "subject": "Entity_0", "relation": "Demand", "object": "Entity_12329", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2500", "subject": "Entity_0", "relation": "Express_intent_to_meet_or_negotiate", "object": "Entity_495", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2501", "subject": "Entity_1429", "relation": "CEO_of", "object": "Entity_55", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2501", "subject": "Entity_1429", "relation": "Make_statement", "object": "Entity_55", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2502", "subject": "Entity_34", "relation": "Yield", "object": "Entity_29", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2503", "subject": "Entity_20", "relation": "Relation_121", "object": "Entity_64", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2504", "subject": "Entity_0", "relation": "Express_intent_to_cooperate", "object": "Entity_8", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2505", "subject": "Entity_261", "relation": "Express_intent_to_cooperate", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2506", "subject": "Entity_224", "relation": "Conduct_naval_blockade", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2507", "subject": "Entity_175", "relation": "Provide_military_protection", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2508", "subject": "Entity_32", "relation": "Consult", "object": "Entity_92", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2509", "subject": "Entity_923", "relation": "Make_statement", "object": "Entity_1", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2510", "subject": "Entity_389", "relation": "Express_intent_to_cooperate", "object": "Entity_4", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2511", "subject": "Entity_70", "relation": "Demand", "object": "Entity_5069", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2512", "subject": "Entity_5069", "relation": "Sign_formal_agreement", "object": "Entity_70", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2514", "subject": "Entity_215", "relation": "Founder_of", "object": "Entity_1", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2514", "subject": "Entity_215", "relation": "Express_intent_to_cooperate", "object": "Entity_1", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2515", "subject": "Entity_34", "relation": "Yield", "object": "Entity_49", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2516", "subject": "Entity_0", "relation": "Fight", "object": "Entity_184", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2517", "subject": "Entity_110", "relation": "Provide_aid", "object": "Entity_8", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2518", "subject": "Entity_8", "relation": "Engage_in_material_cooperation", "object": "Entity_110", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2519", "subject": "Entity_110", "relation": "Consult", "object": "Entity_195", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2520", "subject": "Entity_110", "relation": "Consult", "object": "Entity_429", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2521", "subject": "Entity_113", "relation": "Reject", "object": "Entity_68", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2522", "subject": "Entity_659", "relation": "Provide_military_protection", "object": "Entity_168", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2523", "subject": "Entity_0", "relation": "Conduct_air_strike", "object": "Entity_35", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2524", "subject": "Entity_262", "relation": "Demand", "object": "Entity_1", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2525", "subject": "Entity_1", "relation": "Investigate", "object": "Entity_554", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2526", "subject": "Entity_133", "relation": "Conduct_air_strike", "object": "Entity_35", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2527", "subject": "Entity_367", "relation": "Engage_in_unconventional_mass_violence", "object": "Entity_133", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2528", "subject": "Entity_6", "relation": "Investigate", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2529", "subject": "Entity_6354", "relation": "Engage_in_unconventional_mass_violence", "object": "Entity_17", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2530", "subject": "Entity_0", "relation": "Engage_in_unconventional_mass_violence", "object": "Entity_17", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2531", "subject": "Entity_0", "relation": "Engage_in_unconventional_mass_violence", "object": "Entity_11", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2532", "subject": "Entity_294", "relation": "Make_statement", "object": "Entity_1623", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2533", "subject": "Entity_19", "relation": "Make_statement", "object": "Entity_245", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2534", "subject": "Entity_457", "relation": "Make_statement", "object": "Entity_23", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2535", "subject": "Entity_457", "relation": "Make_statement", "object": "Entity_1", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2536", "subject": "Entity_457", "relation": "Make_statement", "object": "Entity_149", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2537", "subject": "Entity_0", "relation": "Provide_economic_aid", "object": "Entity_64", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2538", "subject": "Entity_2", "relation": "Make_statement", "object": "Entity_64", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2539", "subject": "Entity_24", "relation": "Express_intent_to_cooperate", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2540", "subject": "Entity_0", "relation": "Demand", "object": "Entity_1", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2541", "subject": "Entity_42", "relation": "Engage_in_unconventional_mass_violence", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2542", "subject": "Entity_0", "relation": "Reduce_economic_relations", "object": "Entity_13", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2543", "subject": "Entity_176", "relation": "Engage_in_material_cooperation", "object": "Meta", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Semantic_Confusion"}
+{"id": "fact_2544", "subject": "Entity_10", "relation": "Provide_aid", "object": "Entity_176", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2545", "subject": "Entity_857", "relation": "Transfer_territory", "object": "Entity_7840", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2546", "subject": "Entity_26", "relation": "Coerce", "object": "Entity_48", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2547", "subject": "Entity_294", "relation": "Yield", "object": "Entity_29", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2548", "subject": "Entity_294", "relation": "Make_statement", "object": "Entity_329", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2549", "subject": "Entity_53", "relation": "Demand_policy_change", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2550", "subject": "Entity_554", "relation": "Express_intent_to_cooperate", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2551", "subject": "Entity_554", "relation": "Capital_of", "object": "Entity_367", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2551", "subject": "Entity_554", "relation": "Express_intent_to_cooperate", "object": "Entity_367", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2552", "subject": "Entity_1135", "relation": "Provide_aid", "object": "Entity_272", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2553", "subject": "Entity_272", "relation": "Engage_in_material_cooperation", "object": "Entity_1135", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2554", "subject": "Entity_11", "relation": "Protest", "object": "Entity_87", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2555", "subject": "Entity_87", "relation": "Protest", "object": "Entity_11", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2556", "subject": "Entity_8457", "relation": "Provide_aid", "object": "Entity_228", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2557", "subject": "Entity_228", "relation": "Engage_in_material_cooperation", "object": "Entity_8457", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2558", "subject": "Entity_228", "relation": "Engage_in_diplomatic_cooperation", "object": "Germany", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Semantic_Confusion"}
+{"id": "fact_2559", "subject": "Entity_1614", "relation": "Consult", "object": "Entity_1880", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2560", "subject": "Entity_1880", "relation": "Consult", "object": "Entity_1614", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2561", "subject": "Entity_34", "relation": "Yield", "object": "Entity_294", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2562", "subject": "Entity_67", "relation": "Deport", "object": "Entity_294", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2563", "subject": "Entity_228", "relation": "Make_statement", "object": "Entity_294", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2564", "subject": "Entity_71", "relation": "Engage_in_diplomatic_cooperation_2", "object": "Entity_1", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2565", "subject": "Entity_1", "relation": "Engage_in_diplomatic_cooperation_2", "object": "Entity_71", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2566", "subject": "Entity_235", "relation": "Appeal", "object": "Entity_8", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2567", "subject": "Entity_8", "relation": "Appeal", "object": "Entity_235", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2568", "subject": "Entity_0", "relation": "Demand", "object": "Entity_6205", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2569", "subject": "Entity_262", "relation": "Fight", "object": "Entity_12", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2570", "subject": "Entity_7924", "relation": "Reduce_relations", "object": "Entity_30", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2571", "subject": "Entity_181", "relation": "Disapprove", "object": "Entity_68", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2572", "subject": "Entity_48", "relation": "Disapprove", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2573", "subject": "Entity_0", "relation": "Reject", "object": "Entity_48", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2574", "subject": "Entity_46", "relation": "Engage_in_negotiation", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2575", "subject": "Entity_228", "relation": "Yield", "object": "Entity_294", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2576", "subject": "Entity_24", "relation": "Fight", "object": "Entity_2", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2577", "subject": "Entity_24", "relation": "Fight", "object": "Entity_184", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2578", "subject": "Entity_0", "relation": "Repatriate", "object": "Entity_282", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2579", "subject": "Entity_0", "relation": "Reject", "object": "Entity_145", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2580", "subject": "Entity_145", "relation": "Disapprove", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2581", "subject": "Entity_5", "relation": "Conduct_suicide_bombing", "object": "Entity_160", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2582", "subject": "Entity_68", "relation": "Repatriate", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2583", "subject": "Entity_10", "relation": "Engage_in_diplomatic_cooperation", "object": "Entity_5", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2584", "subject": "Entity_2012", "relation": "Engage_in_diplomatic_cooperation", "object": "Entity_182", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2585", "subject": "Entity_66", "relation": "Fight", "object": "Entity_35", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2586", "subject": "Entity_2269", "relation": "Disapprove", "object": "Entity_69", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2587", "subject": "Entity_69", "relation": "Disapprove", "object": "Entity_798", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2588", "subject": "Entity_798", "relation": "Disapprove", "object": "Entity_69", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2589", "subject": "Entity_66", "relation": "Make_statement", "object": "Entity_265", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2590", "subject": "Entity_74", "relation": "Make_statement", "object": "Entity_1139", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2591", "subject": "Entity_412", "relation": "Make_statement", "object": "Entity_3820", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2592", "subject": "Entity_2", "relation": "CEO_of", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2592", "subject": "Entity_2", "relation": "Arrest", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2593", "subject": "Entity_53", "relation": "Arrest", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2594", "subject": "Entity_657", "relation": "Make_statement", "object": "Entity_93", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2595", "subject": "Entity_32", "relation": "Consult", "object": "Entity_51", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2596", "subject": "Entity_657", "relation": "Impose_embargo", "object": "Entity_93", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2597", "subject": "Entity_3165", "relation": "Express_intent_to_cooperate", "object": "Entity_2003", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2598", "subject": "Entity_241", "relation": "Demand", "object": "Google", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Semantic_Confusion"}
+{"id": "fact_2599", "subject": "Entity_43", "relation": "Return_displaced_persons", "object": "Entity_898", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2600", "subject": "Entity_2", "relation": "Return_displaced_persons", "object": "Entity_898", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2601", "subject": "Entity_3", "relation": "Capital_of", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2601", "subject": "Entity_3", "relation": "Express_intent_to_cooperate", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2602", "subject": "Entity_326", "relation": "Consult_with_another_actor", "object": "Entity_1", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2603", "subject": "Entity_46", "relation": "Express_intent_to_cooperate", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2604", "subject": "Entity_44", "relation": "Founder_of", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2604", "subject": "Entity_44", "relation": "Reject", "object": "Entity_0", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2605", "subject": "Entity_45", "relation": "Reduce_relations", "object": "Entity_2129", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2606", "subject": "Entity_8293", "relation": "Make_statement", "object": "Entity_10", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2607", "subject": "Entity_152", "relation": "Make_public_statement", "object": "China", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Semantic_Confusion"}
+{"id": "fact_2608", "subject": "Entity_69", "relation": "Make_public_statement", "object": "Entity_24", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2609", "subject": "Entity_66", "relation": "Demand", "object": "Entity_152", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2610", "subject": "Entity_66", "relation": "Demand", "object": "Entity_69", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2611", "subject": "Entity_105", "relation": "CEO_of", "object": "Entity_16", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2611", "subject": "Entity_105", "relation": "Investigate", "object": "Entity_16", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2612", "subject": "Entity_5", "relation": "Make_statement", "object": "Entity_141", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2613", "subject": "Entity_16", "relation": "Provide_aid", "object": "Entity_105", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2614", "subject": "Entity_105", "relation": "Engage_in_material_cooperation", "object": "Entity_16", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2615", "subject": "Entity_57", "relation": "Born_in", "object": "Entity_3449", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2615", "subject": "Entity_57", "relation": "Demand", "object": "Entity_3449", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2616", "subject": "Entity_4", "relation": "Founder_of", "object": "Entity_86", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2616", "subject": "Entity_4", "relation": "Conduct_massacre", "object": "Entity_86", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2617", "subject": "Entity_495", "relation": "Conduct_massacre", "object": "Entity_86", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2618", "subject": "Entity_923", "relation": "Consult", "object": "Entity_4", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2619", "subject": "Entity_7", "relation": "Capital_of", "object": "Entity_178", "timestamp": "2014-02-18", "ground_truth": false, "noise_type": "Topological_Violation"}
+{"id": "fact_2619", "subject": "Entity_7", "relation": "Demand_policy_change", "object": "Entity_178", "timestamp": "2014-02-18", "ground_truth": true}
+{"id": "fact_2620", "subject": "Entity_256", "relation": "Make_statement", "object": "Entity_294", "timestamp": "2014-02-18", "ground_truth": true}
